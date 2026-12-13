@@ -38,7 +38,7 @@ As an example, represent a sign vector by its set of positive positions. A net i
 
 ## 3. A shorter list by varying the scale
 
-The following written corollary uses §1 at several separations. It has not been formalized in the accompanying Lean file.
+This section uses §1 at several separations. [MultiScale.lean](MultiScale.lean) proves the scale selection, an abstract estimate given the numerical hypothesis, and the explicit specialization at the end of this section. The logarithmic estimate for arbitrary $m$ is given here on paper.
 
 **Claim.** For $m\ge3$ and $1\le D\le m$ there exists a single map with
 
@@ -56,7 +56,7 @@ $$
 
 The log of the left side of the condition in §1 is at most $t((t+1)\log 2+\log m-6t)\le-2t^2\le-2m$, since $(t+1)\log 2\le2t$ and $\log m\le2\log t\le2t$. Preselect the rules of §1 at every admissible multiple of $h$. Both parties use the same preselection.
 
-For input $C$ at scale $h$, retain just these lists, omitting any cut outside $[0,m-h]$.
+For input $C$ at scale $h$, retain just these lists, omitting cuts above $m-h$ and either omitting negative indices or clamping them to zero as in the Lean proof.
 
 - Take the left list at $h\lceil |C|/h\rceil$.
 - Take the three right lists at $h(\lfloor |C|/h\rfloor-i)$ for $i=1,2,3$.
@@ -69,7 +69,7 @@ $$
 
 Indeed $ph-|A|\le h-1$ and hence $h\le |B|-ph\le4h-2$. Thus $ph$ is admissible, $A$ retains its left list, and $B$ retains the matching right list. Section 1 gives the hit. Finally $\ell_h\le7mt/h$ and the geometric sum of $1/h$ is at most $2/h_0$. Consequently the union has size at most $56mt/h_0\le112mt/D$. As a subset it also has size at most $m$.
 
-**Explicit constant at the original parameters.** A second check of the selection argument suggested halving the list lengths while doubling the gaps. When $m=k^{30}$ and $D=k^{25}$, use $\ell=5k^{20}$ as in §2. At scale $h_j=2^j\lceil D/2\rceil$, take $\ell_j=\lceil 2\ell/2^j\rceil$. Since $h_j\ell_j\ge D\ell$, the very same [numerical test](vendor/RuzsaUniformColoringSelection.lean#L692) holds, with $t=k^{15}$. There are at most $k^5$ scales because $2^{k^5}\ge k^5+1$. The list size per input is therefore at most
+**Explicit constant at the original parameters.** The [formal proof](MultiScale.lean#L148) halves list lengths while doubling the gaps. When $m=k^{30}$ and $D=k^{25}$, use $\ell=5k^{20}$ as in §2. At scale $h_j=2^j\lceil D/2\rceil$, take $\ell_j=\lceil 2\ell/2^j\rceil$. Since $h_j\ell_j\ge D\ell$, the very same [numerical test](vendor/RuzsaUniformColoringSelection.lean#L692) holds, with $t=k^{15}$. There are at most $k^5$ scales because $2^{k^5}\ge k^5+1$. The list size per input is therefore at most
 
 $$
 4\sum_{j< k^5}\ell_j\le 16\ell+4k^5\le 81k^{20}.

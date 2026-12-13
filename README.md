@@ -1,13 +1,13 @@
 # Directed selection from two local lists
 
-[中文摘要](README.zh-CN.md) · [Proof and bounds](NOTE.md) · [Lean](Directed.lean) · [Reproduce](#reproduce)
+[中文摘要](README.zh-CN.md) · [Proof and bounds](NOTE.md) · [Lean](MultiScale.lean) · [Reproduce](#reproduce)
 
 How can two parties, each seeing only its own subset of a universe, point to a place where the larger set gains an element? The lists must be fixed functions of the local inputs and work simultaneously for every eligible pair.
 
-For $k\ge2$, put $m=k^{30}$ and $D=k^{25}$. There is a single map $T$ taking subsets of $[m]$ to lists of at most $10k^{25}$ distinct coordinates such that
+For $k\ge2$, put $m=k^{30}$ and $D=k^{25}$. There is a single map $T$ taking subsets of $[m]$ to lists of at most **$81k^{20}$ distinct coordinates** such that
 
 $$
-|A|+2D\le |B|
+|A|+D\le |B|
 \quad\Longrightarrow\quad
 (B\setminus A)\cap(T(A)\cup T(B))\ne\varnothing.
 $$
@@ -18,7 +18,7 @@ The sets may be incomparable. For example, if the two sign masks have both gains
 |---|---:|---|
 | One prescribed cut between the cardinalities, gap $D$ | $5k^{20}$ per side | [Lean · atCut](Directed.lean#L10), specialized using the upstream numerical lemma |
 | One map for all cardinalities, gap $2D$ | $10k^{25}$ | [Lean · directed](Directed.lean#L37) |
-| Dyadic lists for the same $m$, gap $D$ | $81k^{20}$ | [Written corollary](NOTE.md#3-a-shorter-list-by-varying-the-scale) |
+| Dyadic lists for the same $m$, gap $D$ | $81k^{20}$ | [Lean · directedShort](MultiScale.lean#L148) |
 | A dyadic choice of cuts for arbitrary $m,D$ | $O(m^{3/2}/D)$ | [Written corollary](NOTE.md#3-a-shorter-list-by-varying-the-scale) |
 
 The coordinate witness does not estimate a general inner product. The [counting obstruction](NOTE.md#4-what-the-lists-cannot-estimate) explains why sublinear lists of positions and signs can fail even on balanced inputs.
@@ -32,9 +32,10 @@ lake exe cache get
 lake build
 lake env leanchecker -v RuzsaUniformColoringSelection
 lake env leanchecker -v Directed
+lake env leanchecker -v MultiScale
 ```
 
-Lean 4.36.0 and the exact mathlib revision are pinned. Both theorems in `Directed.lean` print dependencies on `propext`, `Classical.choice` and `Quot.sound`. The unmodified upstream file uses the earlier module syntax, so Lake may report module-system warnings. The dyadic corollary and the counting argument are written proofs.
+Lean 4.36.0 and the exact mathlib revision are pinned. The two main declarations in each of `MultiScale.lean` and `Directed.lean` print dependencies on `propext`, `Classical.choice` and `Quot.sound`. The unmodified upstream file uses the earlier module syntax, so Lake may report module-system warnings. The explicit specialization to $81k^{20}$ is kernel-checked. The arbitrary-$m$ asymptotic estimate and the counting obstruction are written proofs.
 
 ## Provenance
 

@@ -1,5 +1,5 @@
 name = "directedSelection"
-defaultTargets = ["Directed"]
+defaultTargets = ["Directed", "MultiScale"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ srcDir = "vendor"
 
 [[lean_lib]]
 name = "Directed"
+
+[[lean_lib]]
+name = "MultiScale"
