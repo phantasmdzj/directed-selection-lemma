@@ -23,6 +23,10 @@ The sets may be incomparable. For example, if the two sign masks have both gains
 
 The coordinate witness does not estimate a general inner product. The [counting obstruction](NOTE.md#4-what-the-lists-cannot-estimate) explains why sublinear lists of positions and signs can fail even on balanced inputs.
 
+## Prefix masks
+
+When each column is an initial segment, the [prefix note](PREFIX.md) proves the exact optimum for a left-only list. With $K=k^{10}$ columns of height $J=k^{20}$ and gap $D=k^{25}$ the optimum is $k^{10}-k^5+1$. If the relative gap is bounded below by a **fixed** positive constant, two local lists suffice with $O(k^5)$ slots per side. Both conclusions use the extra column structure. The unrestricted bound above is unchanged.
+
 ## Reproduce
 
 With [Lean and Lake](https://lean-lang.org/install/) available, run these commands in this directory.
@@ -33,9 +37,10 @@ lake build
 lake env leanchecker -v RuzsaUniformColoringSelection
 lake env leanchecker -v Directed
 lake env leanchecker -v MultiScale
+lake env leanchecker -v PrefixGap
 ```
 
-Lean 4.36.0 and the exact mathlib revision are pinned. The two main declarations in each of `MultiScale.lean` and `Directed.lean` print dependencies on `propext`, `Classical.choice` and `Quot.sound`. The unmodified upstream file uses the earlier module syntax, so Lake may report module-system warnings. The explicit specialization to $81k^{20}$ is kernel-checked. The arbitrary-$m$ asymptotic estimate and the counting obstruction are written proofs.
+Lean 4.36.0 and the exact mathlib revision are pinned. The reported results in `PrefixGap.lean`, `MultiScale.lean` and `Directed.lean` print dependencies on `propext`, `Classical.choice` and `Quot.sound`. The unmodified upstream file uses the earlier module syntax, so Lake may report module-system warnings. The explicit specialization to $81k^{20}$ is kernel-checked. The arbitrary-$m$ asymptotic estimate and the counting obstruction are written proofs.
 
 ## Provenance
 

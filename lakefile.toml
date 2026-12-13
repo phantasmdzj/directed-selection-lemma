@@ -1,5 +1,5 @@
 name = "directedSelection"
-defaultTargets = ["Directed", "MultiScale"]
+defaultTargets = ["Directed", "MultiScale", "PrefixGap"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "Directed"
 
 [[lean_lib]]
 name = "MultiScale"
+
+[[lean_lib]]
+name = "PrefixGap"
